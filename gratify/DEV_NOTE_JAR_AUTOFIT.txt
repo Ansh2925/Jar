@@ -1,0 +1,24 @@
+Dev notes — Jar Hero Auto-fit & References
+
+Reference images used (dev):
+- /mnt/data/Screenshot 2025-08-14 222443.png
+- /mnt/data/Screenshot 2025-08-14 222943.png
+
+Static fallback used in app:
+- public/images/jar_ref_fallback.png (optimized from first reference)
+
+Computed/used constants:
+- Viewport fraction: 0.82 (target jar visible height)
+- Float amplitude: 12px (converted to world units ~ /200)
+- Float period: 6s
+- Auto-rotation period: 12s/rev
+- Inertia damping: 0.95/frame
+- Keyboard rotation: 15° per press
+- Resize debounce: 200ms
+- Camera: [0, 120, 520], fov: 40 (telephoto)
+- Base offset: ~8% of visible height above bottom
+
+Notes:
+- Auto-fit is recomputed on initial load and debounced on resize (200ms)
+- If GLB missing, a PNG texture cylinder fallback is used
+- Reduced motion disables auto-rotate/float and shows static PNG fallback
